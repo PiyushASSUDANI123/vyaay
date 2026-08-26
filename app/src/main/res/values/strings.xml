@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">vyaay</string>
+    <string name="accessibility_service_description">vyaay uses Accessibility Services to monitor successful UPI payments in apps like GPay and PhonePe, so it can automatically help you track expenses without reading your SMS.</string>
+</resources>

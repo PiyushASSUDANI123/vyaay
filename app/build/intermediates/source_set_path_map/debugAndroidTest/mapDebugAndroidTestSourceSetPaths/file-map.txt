@@ -1,0 +1,4 @@
+piyush.assudani.vyaay.test.app-androidTest-0 /Users/piyush/Documents/Vyaay/app/build/generated/res/resValues/androidTest/debug
+piyush.assudani.vyaay.test.app-mergeDebugAndroidTestResources-1 /Users/piyush/Documents/Vyaay/app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/merged.dir
+piyush.assudani.vyaay.test.app-mergeDebugAndroidTestResources-2 /Users/piyush/Documents/Vyaay/app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/stripped.dir
+piyush.assudani.vyaay.test.app-debugAndroidTest-3 /Users/piyush/Documents/Vyaay/app/build/intermediates/merged_res/debugAndroidTest/mergeDebugAndroidTestResources

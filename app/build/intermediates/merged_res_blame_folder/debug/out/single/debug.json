@@ -1,0 +1,30 @@
+[
+    {
+        "merged": "piyush.assudani.vyaay.app-merged_res-39:/layout_overlay_expense_popup.xml.flat",
+        "source": "piyush.assudani.vyaay.app-main-41:/layout/overlay_expense_popup.xml"
+    },
+    {
+        "merged": "piyush.assudani.vyaay.app-merged_res-39:/drawable_bg_rounded_card.xml.flat",
+        "source": "piyush.assudani.vyaay.app-main-41:/drawable/bg_rounded_card.xml"
+    },
+    {
+        "merged": "piyush.assudani.vyaay.app-merged_res-39:/xml_accessibility_service_config.xml.flat",
+        "source": "piyush.assudani.vyaay.app-main-41:/xml/accessibility_service_config.xml"
+    },
+    {
+        "merged": "piyush.assudani.vyaay.app-merged_res-39:/drawable_bg_badge.xml.flat",
+        "source": "piyush.assudani.vyaay.app-main-41:/drawable/bg_badge.xml"
+    },
+    {
+        "merged": "piyush.assudani.vyaay.app-merged_res-39:/drawable_app_logo.png.flat",
+        "source": "piyush.assudani.vyaay.app-main-41:/drawable/app_logo.png"
+    },
+    {
+        "merged": "piyush.assudani.vyaay.app-merged_res-39:/drawable_btn_premium_primary.xml.flat",
+        "source": "piyush.assudani.vyaay.app-main-41:/drawable/btn_premium_primary.xml"
+    },
+    {
+        "merged": "piyush.assudani.vyaay.app-merged_res-39:/layout_activity_main.xml.flat",
+        "source": "piyush.assudani.vyaay.app-main-41:/layout/activity_main.xml"
+    }
+]

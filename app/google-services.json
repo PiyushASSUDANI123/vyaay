@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "553894019397",
+    "project_id": "vyaay-af2a3",
+    "storage_bucket": "vyaay-af2a3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:553894019397:android:8a392a255db5085d7b7e2c",
+        "android_client_info": {
+          "package_name": "piyush.assudani.vyaay"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDaaiIqi2oHa7AXt0XtrZW_QTABkAAH9QY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

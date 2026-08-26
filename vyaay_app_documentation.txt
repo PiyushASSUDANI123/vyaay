@@ -1,0 +1,60 @@
+=========================================================
+          VYAAY - SMART EXPENSE TRACKER
+               Deep Architecture & Documentation
+=========================================================
+
+1. OVERVIEW
+---------------------------------------------------------
+Vyaay ek modern, FinTech-grade Android application hai jo user ki UPI payments ko track karke unhe directly Cloud Firestore database mein save karti hai. Iska sabse bada highlight yeh hai ki yeh SMS par depend nahi karti (jaisa baaki saste apps karte hain). Yeh seedha on-screen activity ko monitor karti hai jo kaafi zyada secure aur real-time hai.
+
+2. CORE COMPONENTS
+---------------------------------------------------------
+
+A) Accessibility Service (UpiMonitorService)
+Yeh app ka "Brain" hai. 
+- Kaam: Jab app background me chal rahi hoti hai, toh yeh Android ki Accessibility API ka use karke user ki screen padhti hai.
+- Logic: 
+  - Yeh sabse pehle dekhta hai ki jo app screen par khuli hai, kya woh koi Payment App hai? (GPay, PhonePe, Paytm, CRED, BHIM, Supermoney, Pop, etc.)
+  - Agar haan, toh yeh screen ka saara text nikalta hai.
+  - Phir yeh keywords dhoondhta hai jaise "successful", "paid to", "sent to".
+  - Agar keyword mil gaya, toh yeh ek 'Regular Expression' (Regex) ka use karta hai: `(?:₹|rs\.?|inr)\s?(\d+(?:,\d+)*(?:\.\d{1,2})?)`. Yeh regex screen par kahin bhi chhupe hue amount (jaise ₹500, Rs 500.00, ya INR 2,000) ko extract kar leta hai.
+  - Duplicate rokne ke liye isme 10-second ka debounce logic hai, yaani ek hi payment ko baar-baar detect nahi karega.
+
+B) Floating Overlay Service
+Yeh app ka "Face" hai pop-up ke liye.
+- Kaam: Jaise hi payment detect hota hai, yeh service Android ki "Display Over Other Apps" permission ka use karke ussi UPI app ke upar ek bahut hi premium card show karti hai.
+- UI Design: Isme 'Material 3' aur modern FinTech UI design principles ka use hua hai. 
+  - Colors: Deep Indigo (Trust & Security) aur Slate Grey/White (Cleanliness).
+  - Shape: iOS-style 32dp rounded corners aur pill-shaped (20dp) buttons.
+  - Typography: `sans-serif-black` for amount (jisse amount bilkul pop hokar bahar aata hai) aur `sans-serif-medium` for buttons.
+  - Feature: Is pop-up par user ya toh "Dismiss" dabakar ignore kar sakta hai, ya "Save" dabakar expense ko cloud me bhej sakta hai.
+
+C) Network Layer (ApiClient)
+Yeh app ka "Cloud Connector" hai.
+- Kaam: Yeh Firebase Firestore SDK aur Kotlin Coroutines par based hai.
+- Logic: Jab user "Save" dabata hai, toh `ApiClient.saveExpense(amount, sourceApp)` call hota hai.
+- Yeh amount se saare extra symbols (jaise ₹, commas) hata deta hai aur ek saaf number banata hai.
+- Uske baad yeh data `{ amount: "500", app: "PhonePe", timestamp: 16900... }` directly Firebase ke "expenses" collection me bhej deta hai as a NoSQL document.
+- Coroutines (Asynchronous programming) ki wajah se yeh background me hota hai, jisse user ka phone hang nahi hota.
+
+D) Main Activity
+Yeh user ka "Dashboard" hai.
+- Kaam: Yeh check karta hai ki dono main permissions (Accessibility aur Overlay) on hain ya nahi.
+- UI Design: Ek bahut hi clean dashboard with proper visual cues (Green for Enabled, Red for Disabled) aur soft rounded Material buttons.
+
+3. SECURITY & PRIVACY
+---------------------------------------------------------
+- App ko Internet permission chahiye, lekin sirf data Firestore me bhejne ke liye.
+- Kyunki app SMS read nahi karti, isliye user ki privacy maintain rehti hai. Sirf wahi data save hota hai jo payment screen par dikhta hai.
+- Firebase Database ke rules is tarah set hain ki app bina kisi account ke securely naya data add (create) kar sakti hai, par koi bhi hacker internet se purana data chura (read/delete) nahi sakta.
+
+4. FUTURE SCALABILITY
+---------------------------------------------------------
+Chunki data ab Firestore me as JSON documents save ho raha hai, future me aap:
+- Vyaay app me ek "Analytics Screen" bana sakte hain jahan Firestore se saara data fetch karke line charts ya pie charts (category wise) me dikhaya jaa sake.
+- Users ka login add kar sakte hain (Firebase Auth), taaki har user ka data alag-alag save ho.
+- Data export to CSV/Excel feature bhi easily bana sakte hain.
+
+=========================================================
+END OF DOCUMENT
+=========================================================

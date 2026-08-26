@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="backgroundColor">#F8FAFC</color>
+    <color name="colorAccent">#4F46E5</color>
+    <color name="colorPrimary">#1E1B4B</color>
+    <color name="colorPrimaryVariant">#312E81</color>
+    <color name="errorColor">#EF4444</color>
+    <color name="successColor">#10B981</color>
+    <color name="surfaceColor">#FFFFFF</color>
+    <color name="textColorPrimary">#0F172A</color>
+    <color name="textColorSecondary">#64748B</color>
+    <string name="accessibility_service_description">vyaay uses Accessibility Services to monitor successful UPI payments in apps like GPay and PhonePe, so it can automatically help you track expenses without reading your SMS.</string>
+    <string name="app_name">vyaay</string>
+    <string name="gcm_defaultSenderId" translatable="false">553894019397</string>
+    <string name="google_api_key" translatable="false">AIzaSyDaaiIqi2oHa7AXt0XtrZW_QTABkAAH9QY</string>
+    <string name="google_app_id" translatable="false">1:553894019397:android:8a392a255db5085d7b7e2c</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyDaaiIqi2oHa7AXt0XtrZW_QTABkAAH9QY</string>
+    <string name="google_storage_bucket" translatable="false">vyaay-af2a3.firebasestorage.app</string>
+    <string name="project_id" translatable="false">vyaay-af2a3</string>
+    <style name="Theme.Vyaay" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryVariant">@color/colorPrimaryVariant</item>
+        <item name="colorOnPrimary">@color/surfaceColor</item>
+        <item name="colorSecondary">@color/colorAccent</item>
+        <item name="colorSecondaryVariant">@color/colorAccent</item>
+        <item name="colorOnSecondary">@color/surfaceColor</item>
+        <item name="android:statusBarColor">@color/backgroundColor</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/backgroundColor</item>
+    </style>
+</resources>
